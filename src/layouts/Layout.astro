@@ -1,6 +1,8 @@
 ---
 import { fetchDecoratorHtml } from "@navikt/nav-dekoratoren-moduler/ssr";
+import StagingBanner from "../components/stagingBanner/StagingBanner";
 import { getDecoratorEnvironment } from "../utils/server/environment";
+import { readStagingInfo } from "../utils/server/staging";
 import styles from "./Layout.module.css";
 import "./index.css";
 
@@ -51,6 +53,7 @@ const {
   <body class="page-wrapper">
     <a class={styles.skipLink} href="#main-content">Hopp til hovedinnhold</a>
     <Fragment set:html={DECORATOR_HEADER} />
+    <StagingBanner info={readStagingInfo()} />
     <div class={styles.pageWrapper}>
       <main id="main-content" tabindex="-1" class={styles.pageContainer}>
         <slot />
