@@ -1,0 +1,43 @@
+name: Staging
+
+run-name: "Staging: ${{ github.event_name == 'pull_request' && format('pull_request {0} #{1}', github.event.action, github.event.pull_request.number) || github.event_name }}"
+
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, reopened, closed]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "4,19,34,49 5-16 * * 1-5"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  staging:
+    if: >-
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' &&
+       !(github.event.action == 'closed' && github.event.pull_request.merged) &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.user.type != 'Bot' &&
+       (github.event.label.name == 'staging' ||
+        (github.event.action != 'labeled' && github.event.action != 'unlabeled' &&
+         contains(github.event.pull_request.labels.*.name, 'staging'))))
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+      pull-requests: write
+      issues: write
+      deployments: write
+    uses: navikt/tms-deploy/.github/workflows/staging-v1.yaml@main
+    with:
+      app-name: tms-utbetalingsoversikt-frontend
+      staging-app: tms-utbetalingsoversikt-frontend-staging
+      staging-url: https://min-side-staging.ansatt.dev.nav.no/utbetalingsoversikt
+      display-name: Utbetalingsoversikt
+    secrets:
+      READER_TOKEN: ${{ secrets.READER_TOKEN }}
+      ASTRO_KEY: ${{ secrets.ASTRO_KEY }}
+      NAIS_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
