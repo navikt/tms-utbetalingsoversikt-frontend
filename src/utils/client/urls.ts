@@ -1,21 +1,24 @@
-const isProduction =
-  window.location.href.includes("www.nav.no") ||
-  window.location.href.includes("www.intern.nav.no") ||
-  window.location.href.includes("tjenester.nav.no");
-const isDevelopment = window.location.href.includes("www.intern.dev.nav.no");
-const isAnsatt = window.location.href.includes("www.ansatt.dev.nav.no");
+const hostname = window.location.hostname;
 
 export const getEnvironment = () => {
-  if (isProduction) {
+  if (
+    hostname === "www.nav.no" ||
+    hostname === "www.intern.nav.no" ||
+    hostname === "tjenester.nav.no"
+  ) {
     return "production";
   }
 
-  if (isAnsatt) {
+  if (hostname === "www.ansatt.dev.nav.no") {
     return "ansatt";
   }
 
-  if (isDevelopment) {
+  if (hostname === "www.intern.dev.nav.no") {
     return "development";
+  }
+
+  if (hostname.endsWith(".ansatt.dev.nav.no")) {
+    return "staging";
   }
 
   return "local";
@@ -26,6 +29,7 @@ const BASE_URL = {
   ansatt: "https://www.ansatt.dev.nav.no/utbetalingsoversikt",
   development: "https://www.intern.dev.nav.no/utbetalingsoversikt",
   production: "https://www.nav.no/utbetalingsoversikt",
+  staging: `${window.location.origin}/utbetalingsoversikt`,
 };
 
 const TELEMETRY_URL = {
@@ -33,6 +37,7 @@ const TELEMETRY_URL = {
   development: "https://telemetry.ekstern.dev.nav.no/collect",
   ansatt: "https://telemetry.ekstern.dev.nav.no/collect",
   production: "https://telemetry.nav.no/collect",
+  staging: "https://telemetry.ekstern.dev.nav.no/collect",
 };
 
 const MIN_SIDE_URL = {
@@ -40,6 +45,7 @@ const MIN_SIDE_URL = {
   ansatt: "https://www.ansatt.dev.nav.no/minside",
   development: "https://www.intern.dev.nav.no/minside",
   production: "https://www.nav.no/minside",
+  staging: "https://www.ansatt.dev.nav.no/minside",
 };
 
 const UTBETALINGSOVERSIKT_API_URL = {
@@ -47,6 +53,7 @@ const UTBETALINGSOVERSIKT_API_URL = {
   ansatt: "https://www.ansatt.dev.nav.no/tms-utbetalingsoversikt-api",
   development: "https://www.intern.dev.nav.no/tms-utbetalingsoversikt-api",
   production: "https://person.nav.no/tms-utbetalingsoversikt-api",
+  staging: `${window.location.origin}/tms-utbetalingsoversikt-api`,
 };
 
 const SATSERURL = {
@@ -54,6 +61,7 @@ const SATSERURL = {
   ansatt: "https://www.ansatt.dev.nav.no/satser",
   development: "https://www.intern.dev.nav.no/satser",
   production: "https://www.nav.no/satser",
+  staging: "https://www.ansatt.dev.nav.no/satser",
 };
 
 const UTBETALINGSDATOER_URL = {
@@ -61,6 +69,7 @@ const UTBETALINGSDATOER_URL = {
   ansatt: "https://www.ansatt.dev.nav.no/utbetalingsdatoer",
   development: "https://www.intern.dev.nav.no/utbetalingsdatoer",
   production: "https://www.nav.no/utbetalingsdatoer",
+  staging: "https://www.ansatt.dev.nav.no/utbetalingsdatoer",
 };
 
 const ENDRE_KONTONUMMER_URL = {
@@ -68,6 +77,7 @@ const ENDRE_KONTONUMMER_URL = {
   ansatt: "https://www.intern.dev.nav.no/kontonummer",
   development: "https://www.intern.dev.nav.no/kontonummer",
   production: "https://www.nav.no/kontonummer",
+  staging: "https://www.intern.dev.nav.no/kontonummer",
 };
 
 const ENDRE_SKATTEKORT_URL = {
@@ -75,6 +85,7 @@ const ENDRE_SKATTEKORT_URL = {
   ansatt: "https://www.ansatt.dev.nav.no/skattetrekk",
   development: "https://www.intern.dev.nav.no/skattetrekk",
   production: "https://www.nav.no/skattetrekk",
+  staging: "https://www.ansatt.dev.nav.no/skattetrekk",
 };
 
 const SOSIALHJELP_URL = {
@@ -82,6 +93,7 @@ const SOSIALHJELP_URL = {
   ansatt: "https://www.intern.dev.nav.no/sosialhjelp/innsyn/utbetaling",
   development: "https://www.intern.dev.nav.no/sosialhjelp/innsyn/utbetaling",
   production: "https://www.nav.no/sosialhjelp/innsyn/utbetaling",
+  staging: "https://www.intern.dev.nav.no/sosialhjelp/innsyn/utbetaling",
 };
 
 const ÅRSOPPGAVER_URL = {
@@ -89,6 +101,7 @@ const ÅRSOPPGAVER_URL = {
   ansatt: "https://intern.dev.nav.no/dokumentarkiv/tema/STO",
   development: "https://intern.dev.nav.no/dokumentarkiv/tema/STO",
   production: "https://www.nav.no/dokumentarkiv/tema/STO",
+  staging: "https://intern.dev.nav.no/dokumentarkiv/tema/STO",
 };
 
 const OM_UTBETALINGER_URL = {
@@ -96,6 +109,7 @@ const OM_UTBETALINGER_URL = {
   ansatt: "https://www.intern.dev.nav.no/utbetalinger",
   development: "https://www.intern.dev.nav.no/utbetalinger",
   production: "https://www.nav.no/utbetalinger",
+  staging: "https://www.intern.dev.nav.no/utbetalinger",
 };
 
 const LEGACY_URL = {
@@ -103,6 +117,7 @@ const LEGACY_URL = {
   ansatt: "https://www.intern.dev.nav.no/utbetalingsoversikt-gammel",
   development: "https://www.intern.dev.nav.no/utbetalingsoversikt-gammel",
   production: "https://www.nav.no/utbetalingsoversikt-gammel",
+  staging: "https://www.intern.dev.nav.no/utbetalingsoversikt-gammel",
 };
 
 const IDENT_NAVN_URL = {
@@ -110,6 +125,7 @@ const IDENT_NAVN_URL = {
   ansatt: "https://www.intern.dev.nav.no/utbetalingsoversikt/api/navn",
   development: "https://www.intern.dev.nav.no/utbetalingsoversikt/api/navn",
   production: "https://www.nav.no/utbetalingsoversikt/api/navn",
+  staging: `${window.location.origin}/utbetalingsoversikt/api/navn`,
 };
 
 const FRIVILLIG_SKATTETREKK_URL = {
@@ -118,6 +134,7 @@ const FRIVILLIG_SKATTETREKK_URL = {
   development:
     "https://www.intern.dev.nav.no/utbetalinger/frivillig-skattetrekk/",
   production: "https://www.nav.no/utbetalinger/frivillig-skattetrekk/",
+  staging: "https://www.ansatt.dev.nav.no/utbetalinger/frivillig-skattetrekk/",
 };
 
 export const utbetalingerAPIUrl = (period: string) =>
